@@ -1,0 +1,40 @@
+body {
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    margin: 0;
+    padding: 40px 20px;
+    background-color: #c1c1c1;
+}
+h2 {
+    color: #000000;
+}
+table {
+    border-collapse: collapse;
+    background: white;
+    margin-top: 15px;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    text-align: center;
+}
+th {
+    background-color: #358dc8;
+}
+td:first-child {
+    text-align: left;
+    font-weight: bold;
+}
+p {
+    font-size: 16px;
+    color: #000000;
+}
+a {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #0066cc;
+}
+a:hover {
+    text-decoration: underline;
+}
