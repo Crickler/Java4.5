@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Order Management</title>
+    <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+
+<h:body styleClass="page-body">
+
+    <h:form id="form">
+        <p:growl id="msgs" showDetail="true"/>
+
+        <div class="toolbar">
+            <div class="search-container">
+                <p:inputText value="#{orderBean.searchQuery}" placeholder="Search by name..." styleClass="search-input"/>
+                <p:commandButton value="Search" icon="pi pi-search" action="#{orderBean.search}" update="orderTable" styleClass="ui-button-outlined"/>
+            </div>
+
+            <p:commandButton value="Add New Order" icon="pi pi-plus" oncomplete="PF('orderDialog').show()" styleClass="ui-button-success add-button"/>
+        </div>
+
+        <p:dataTable id="orderTable" value="#{orderBean.orders}" var="c" editable="true" paginator="true" rows="5" rowKey="#{c.id}" paginatorPosition="bottom" emptyMessage="No orders found.">
+
+            <p:ajax event="rowEdit" listener="#{orderBean.update}" update=":form:msgs"/>
+
+            <p:column headerText="ID" styleClass="id-column">
+                <h:outputText value="#{c.id}"/>
+            </p:column>
+
+            <p:column headerText="Name">
+                <p:cellEditor>
+                    <f:facet name="output"><h:outputText value="#{c.name}"/></f:facet>
+                    <f:facet name="input"><p:inputText value="#{c.name}" styleClass="table-input"/></f:facet>
+                </p:cellEditor>
+            </p:column>
+
+            <p:column headerText="Drink">
+                <p:cellEditor>
+                    <f:facet name="output"><h:outputText value="#{c.drink}"/></f:facet>
+                    <f:facet name="input"><p:inputText value="#{c.drink}" styleClass="table-input"/></f:facet>
+                </p:cellEditor>
+            </p:column>
+
+            <p:column headerText="Price">
+                <p:cellEditor>
+                    <f:facet name="output"><h:outputText value="#{c.price}"/></f:facet>
+                    <f:facet name="input"><p:inputText value="#{c.price}" styleClass="table-input"/></f:facet>
+                </p:cellEditor>
+            </p:column>
+
+            <p:column headerText="Status">
+                <p:cellEditor>
+                    <f:facet name="output"><h:outputText value="#{c.status}"/></f:facet>
+                    <f:facet name="input">
+                        <p:selectOneMenu value="#{c.status}" styleClass="table-input">
+                            <f:selectItem itemLabel="In process" itemValue="In process"/>
+                            <f:selectItem itemLabel="Completed" itemValue="Completed"/>
+                        </p:selectOneMenu>
+                    </f:facet>
+                </p:cellEditor>
+            </p:column>
+
+            <p:column headerText="Order Time">
+                <h:outputText value="#{c.orderTime}">
+                    <f:convertDateTime type="localDateTime" pattern="dd.MM.yyyy HH:mm:ss"/>
+                </h:outputText>
+            </p:column>
+
+            <p:column styleClass="row-editor-column">
+                <p:rowEditor editTitle="Edit" cancelTitle="Cancel" saveTitle="Save"/>
+            </p:column>
+
+            <p:column styleClass="delete-column">
+                <p:commandButton icon="pi pi-trash" action="#{orderBean.delete(c)}" update=":form:orderTable :form:msgs" styleClass="ui-button-danger"/>
+            </p:column>
+
+        </p:dataTable>
+    </h:form>
+
+    <p:dialog header="Add New Order" widgetVar="orderDialog" modal="true" resizable="false" width="420" responsive="true" styleClass="client-dialog">
+        <h:form id="dialogForm">
+            <h:panelGrid columns="2" cellpadding="5" styleClass="dialog-grid">
+
+                <p:outputLabel for="name" value="Name:"/>
+                <p:inputText id="name" value="#{orderBean.order.name}" required="true" styleClass="dialog-input"/>
+
+                <p:outputLabel for="drink" value="Drink:"/>
+                <p:inputText id="drink" value="#{orderBean.order.drink}" required="true" styleClass="dialog-input"/>
+
+                <p:outputLabel for="price" value="Price:"/>
+                <p:inputText id="price" value="#{orderBean.order.price}" styleClass="dialog-input"/>
+
+            </h:panelGrid>
+
+            <div class="dialog-buttons">
+                <p:commandButton value="Save" icon="pi pi-check" action="#{orderBean.add}" update=":form:orderTable :form:msgs dialogForm" oncomplete="if (!args.validationFailed) PF('orderDialog').hide();" styleClass="ui-button-success save-button"/>
+                <p:commandButton value="Cancel" icon="pi pi-times" onclick="PF('orderDialog').hide()" type="button" styleClass="ui-button-secondary"/>
+            </div>
+        </h:form>
+    </p:dialog>
+
+</h:body>
+</html>
