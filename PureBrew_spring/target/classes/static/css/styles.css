@@ -1,0 +1,247 @@
+.page-body {
+    margin: 30px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    background-color: #f5ede3;
+    color: #3e2723;
+}
+
+.toolbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 28px;
+    box-sizing: border-box;
+}
+
+.search-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.search-input {
+    width: 240px;
+    padding: 8px 14px;
+    border: 1px solid #c8b6a6;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn-search {
+    background-color: transparent;
+    border: 1px solid #6f4e37;
+    color: #6f4e37;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 18px;
+}
+.btn-search:hover {
+    background-color: #ebdccb;
+}
+
+.add-button {
+    background-color: #6f4e37;
+    color: #fffaf4;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-family: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+.add-button:hover {
+    background-color: #5a3e2b;
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.custom-table th {
+    background-color: #e8d9c5;
+    color: #3e2723;
+    font-weight: 600;
+    border-bottom: 2px solid #c8a98a;
+    border-top: 1px solid #d7c0a5;
+    padding: 14px 12px;
+    text-align: left;
+}
+
+.custom-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #dcc9b3;
+    color: #3e2723;
+    vertical-align: middle;
+}
+
+.id-column {
+    width: 60px;
+}
+
+.row-editor-column {
+    width: 60px;
+    text-align: center;
+}
+
+.delete-column {
+    width: 60px;
+    text-align: center;
+}
+
+.btn-danger-icon {
+    background-color: #a0442f;
+    color: #fffaf4;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+.btn-danger-icon:hover {
+    background-color: #85351f;
+}
+
+.client-dialog {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(62,39,35,0.55);
+    justify-content: center;
+    align-items: center;
+}
+
+.dialog-grid {
+    width: 100%;
+}
+
+.dialog-input {
+    width: 100%;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    border: 1px solid #c8b6a6;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.save-button {
+    background-color: #6f4e37;
+    color: #fffaf4;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-edit-icon {
+    color: #8d6e63;
+    text-decoration: none;
+    font-size: 20px;
+}
+.btn-edit-icon:hover {
+    color: #4e342e;
+}
+
+.empty-message {
+    text-align: center;
+    color: #8d6e63;
+    padding: 24px;
+}
+
+.dialog-content {
+    background: #fffaf4;
+    padding: 28px;
+    border-radius: 14px;
+    width: 440px;
+    box-shadow: 0 4px 12px rgba(62,39,35,0.25);
+}
+
+.dialog-title {
+    margin-top: 0;
+    margin-bottom: 22px;
+    font-size: 22px;
+    color: #4e342e;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group.mb-15 {
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #4e342e;
+}
+
+.cancel-button {
+    background: #8d7b6e;
+    color: #fffaf4;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+.cancel-button:hover {
+    background: #75665a;
+}
+
+input[type="date"] {
+    font-family: inherit;
+    font-size: 16px;
+    color: #3e2723;
+}
+
+
+.sort-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s ease;
+}
+
+.sort-link:hover {
+    color: #a1662f;
+    text-decoration: none;
+}

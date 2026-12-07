@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body class="page-body">
+
+<div class="toolbar">
+    <form id="searchForm" class="search-container">
+        <input type="text" id="searchInput" name="keyword" placeholder="Search by name..." class="search-input"/>
+        <button type="submit" class="btn-search"><i class="fa fa-search"></i> Search</button>
+    </form>
+
+    <button type="button" class="add-button" onclick="openCreateModal()"><i class="fa fa-plus"></i> Add new order</button>
+</div>
+
+<table class="custom-table">
+    <thead>
+    <tr>
+        <th class="id-column">ID</th>
+        <th>
+            <a href="#" onclick="sortOrders('name'); return false;" class="sort-link">Name</a>
+        </th>
+        <th>Drink</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Order Time</th>
+        <th class="row-editor-column"></th>
+        <th class="delete-column"></th>
+    </tr>
+    </thead>
+    <tbody id="ordersTableBody">
+    <tr>
+        <td colspan="8" class="empty-message">Loading...</td>
+    </tr>
+    </tbody>
+</table>
+
+<div id="orderModal" class="client-dialog" style="display: none;">
+    <div class="dialog-content">
+        <h3 id="modalTitle" class="dialog-title">Add New Order</h3>
+
+        <form id="orderForm">
+            <input type="hidden" id="orderId" name="id" />
+
+            <div class="dialog-grid">
+                <div class="form-group">
+                    <label class="form-label">Name:</label>
+                    <input type="text" id="name" name="name" class="dialog-input" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Drink:</label>
+                    <input type="text" id="drink" name="drink" class="dialog-input" required />
+                </div>
+                <div class="form-group">        
+                    <label class="form-label">Price:</label>
+                    <input type="number" step="0.01" id="price" name="price" class="dialog-input" required />
+                </div>
+                <div class="form-group mb-15" id="statusGroup" style="display: none;">
+                    <label class="form-label">Status:</label>
+                    <select id="status" name="status" class="dialog-input">
+                        <option value="In process">In process</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="dialog-buttons">
+                <button type="submit" class="save-button">Save</button>
+                <button type="button" class="cancel-button" onclick="closeModal()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const tableBody = document.getElementById('ordersTableBody');
+    const modal = document.getElementById('orderModal');
+    const form = document.getElementById('orderForm');
+    const statusGroup = document.getElementById('statusGroup');
+
+    async function loadOrders(url) {
+        if (!url) {
+            url = '/';
+        }
+        const response = await fetch(url);
+        const orders = await response.json();
+
+        if (orders.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="8" class="empty-message">No orders found.</td></tr>';
+            return;
+        }
+
+        let html = '';
+        for (let i = 0; i < orders.length; i++) {
+            const o = orders[i];
+            html += '<tr>';
+            html += '<td class="id-column">' + (o.id || '') + '</td>';
+            html += '<td>' + (o.name || '') + '</td>';
+            html += '<td>' + (o.drink || '') + '</td>';
+            html += '<td>' + (o.price || '') + '</td>';
+            html += '<td>' + (o.status || '') + '</td>';
+            html += '<td>' + (o.orderTime || '') + '</td>';
+            html += '<td class="row-editor-column">';
+            html += '<a href="#" onclick="openEditModal(' + o.id + '); return false;" class="btn-edit-icon"><i class="fa fa-pen"></i></a>';
+            html += '</td>';
+            html += '<td class="delete-column">';
+            html += '<a href="#" onclick="deleteOrder(' + o.id + '); return false;" class="btn-danger-icon"><i class="fa fa-trash"></i></a>';
+            html += '</td>';
+            html += '</tr>';
+        }
+        tableBody.innerHTML = html;
+    }
+
+    function openCreateModal() {
+        document.getElementById('modalTitle').textContent = 'Add New Order';
+        form.reset();
+        document.getElementById('orderId').value = '';
+        statusGroup.style.display = 'none';
+        modal.style.display = 'flex';
+    }
+
+    async function openEditModal(id) {
+        const response = await fetch('/orders/update/' + id);
+        const o = await response.json();
+
+        document.getElementById('modalTitle').textContent = 'Edit Order';
+        document.getElementById('orderId').value = o.id || '';
+        document.getElementById('name').value = o.name || '';
+        document.getElementById('drink').value = o.drink || '';
+        document.getElementById('price').value = o.price || '';
+        document.getElementById('status').value = o.status || '';
+        statusGroup.style.display = 'block';
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+
+    form.addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const idValue = document.getElementById('orderId').value;
+        const priceValue = document.getElementById('price').value;
+
+        const orderData = {
+            name: document.getElementById('name').value,
+            drink: document.getElementById('drink').value,
+            price: priceValue ? Number(priceValue) : null
+        };
+
+        if (idValue) {
+            orderData.id = Number(idValue);
+            orderData.status = document.getElementById('status').value;
+        }
+
+        await fetch('/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(orderData)
+        });
+
+        closeModal();
+        loadOrders('/');
+    });
+
+    document.getElementById('searchForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const keyword = document.getElementById('searchInput').value.trim();
+        if (keyword === '') {
+            loadOrders('/');
+        } else {
+            loadOrders('/search?keyword=' + encodeURIComponent(keyword));
+        }
+    });
+
+    function sortOrders(field) {
+        loadOrders('/orders/sort/' + encodeURIComponent(field));
+    }
+
+    async function deleteOrder(id) {
+        await fetch('/orders/delete/' + id, { method: 'DELETE' });
+        loadOrders('/');
+    }
+
+    loadOrders('/');
+</script>
+
+</body>
+</html>
