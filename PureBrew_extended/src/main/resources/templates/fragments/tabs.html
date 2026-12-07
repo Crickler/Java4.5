@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navTabs(activeTab)" class="tab-switcher">
+    <a th:href="@{/orders}" class="tab-btn" th:classappend="${activeTab == 'orders'} ? ' active'">Orders</a>
+    <a th:href="@{/drinks}" class="tab-btn" th:classappend="${activeTab == 'drinks'} ? ' active'">Drinks</a>
+    <a th:href="@{/categories}" class="tab-btn" th:classappend="${activeTab == 'categories'} ? ' active'">Categories</a>
+</nav>
+</body>
+</html>

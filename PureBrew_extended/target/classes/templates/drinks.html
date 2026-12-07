@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PureBrew — Drinks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body class="page-body">
+
+<div th:replace="~{fragments/tabs :: navTabs(${activeTab})}"></div>
+
+<div class="toolbar">
+    <form th:action="@{/drinks/search}" method="get" class="search-container">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by name..." class="search-input"/>
+        <button type="submit" class="btn-search"><i class="fa fa-search"></i> Search</button>
+    </form>
+
+    <button type="button" class="add-button" onclick="openModal()"><i class="fa fa-plus"></i> Add new drink</button>
+</div>
+
+<table class="custom-table">
+    <thead>
+    <tr>
+        <th class="id-column"><a th:href="@{/drinks/sort/id}" class="sort-link">ID</a></th>
+        <th><a th:href="@{/drinks/sort/drinkName}" class="sort-link">Drink Name</a></th>
+        <th><a th:href="@{/drinks/sort/price}" class="sort-link">Price</a></th>
+        <th><a th:href="@{/drinks/sort/category.categoryName}" class="sort-link">Category</a></th>
+        <th>Orders</th>
+        <th class="row-editor-column"></th>
+        <th class="delete-column"></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="drinkItem : ${drinks}">
+        <td class="id-column" th:text="${drinkItem.id}">1</td>
+        <td th:text="${drinkItem.drinkName}">Drink Name</td>
+        <td th:text="${drinkItem.price}">0.0</td>
+        <td><span class="tag-badge" th:text="${drinkItem.category.categoryName}">Category</span></td>
+        <td th:text="${#sets.size(drinkItem.orders)}">0</td>
+        <td class="row-editor-column">
+            <a th:href="@{'/drinks/update/' + ${drinkItem.id}}" class="btn-edit-icon"><i class="fa fa-pen"></i></a>
+        </td>
+        <td class="delete-column">
+            <a th:href="@{'/drinks/delete/' + ${drinkItem.id}}" class="btn-danger-icon">
+                <i class="fa fa-trash"></i>
+            </a>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(drinks)}">
+        <td colspan="7" class="empty-message">No drinks found.</td>
+    </tr>
+    </tbody>
+</table>
+
+<div id="drinkModal" class="client-dialog" th:style="${drink?.id != null} ? 'display: flex;' : 'display: none;'">
+    <div class="dialog-content">
+        <h3 class="dialog-title" th:text="${drink?.id != null} ? 'Edit Drink' : 'Add New Drink'">Drink</h3>
+
+        <form th:action="@{/drinks}" method="post">
+            <input type="hidden" name="id" th:value="${drink?.id}"/>
+
+            <div class="dialog-grid">
+                <div class="form-group">
+                    <label class="form-label">Drink Name:</label>
+                    <input type="text" name="drinkName" th:value="${drink?.drinkName}" class="dialog-input" required/>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Price:</label>
+                    <input type="number" min="0" step="0.01" name="price" th:value="${drink?.price}" class="dialog-input" required/>
+                </div>
+                <div class="form-group mb-15">
+                    <label class="form-label">Category:</label>
+                    <select name="categoryId" class="dialog-input" required>
+                        <option value="" disabled th:selected="${drink?.category == null}">Select...</option>
+                        <option th:each="cat : ${categories}"
+                                th:value="${cat.id}"
+                                th:text="${cat.categoryName}"
+                                th:selected="${drink?.category != null and drink.category.id == cat.id}">Category</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="dialog-buttons">
+                <button type="submit" class="save-button">Save</button>
+                <a th:href="@{/drinks}" class="cancel-button">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+        document.getElementById('drinkModal').style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>
